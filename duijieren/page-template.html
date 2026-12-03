@@ -39,6 +39,7 @@ h1{font-size:26px;font-weight:800;color:#15181d}
 .tab:hover{border-color:#2f7bff;color:#2f7bff}
 .tab.on{background:#2b6de8;border-color:#2b6de8;color:#fff;font-weight:700}
 .tab.reset{border-color:#e3b1b1;color:#c0392b}
+.multi-tip{font-size:12px;color:#7a8494;padding:5px 2px}
 .notes{background:#fff8e6;border:1px solid #e6b800;border-radius:10px;padding:14px 18px;margin-top:20px}
 .notes .nt{font-weight:800;color:#8a6d00;font-size:15px;margin-bottom:10px}
 .notes .ni{margin-top:6px;font-size:14px;color:#7a5c00;font-weight:700}
@@ -194,7 +195,7 @@ async function boot(){
   DATA.rows = chunks.flatMap(c=>c.rows);
   init();
 }
-let curRegion = null, curRole = null, curAreaFilter = null, curPerson = null, curResult = null;
+let curRegion = null, curRole = null, curRoles = [], curAreaFilter = null, curPerson = null, curResult = null;
 const $ = id => document.getElementById(id);
 const HOT = ['货损','客诉','物流','设备','合同','效期','调价','撤架'];
 let RECENT = [];
@@ -302,14 +303,24 @@ function renderRegionTabs(){
   DATA.region_order.forEach(r=>{h+='<button class="tab'+(curRegion===r?' on':'')+'" data-r="'+r+'">'+r+'</button>';});
   h+='<button class="tab reset" id="btnReset">↺ 重置</button>';
   $('regionTabs').innerHTML=h;
-  $('regionTabs').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{curRegion=b.dataset.r||null;curAreaFilter=null;curPerson=null;curResult=null;renderRegionTabs();render();});
-  $('btnReset').onclick=()=>{curRegion=null;curRole=null;curAreaFilter=null;curPerson=null;curResult=null;$('q').value='';$('clr').style.display='none';renderRegionTabs();renderRoleTabs();render();};
+  $('regionTabs').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{curRegion=b.dataset.r||null;if(curRegion&&curRole)curRoles=[curRole];if(!curRegion)curRoles=[];curAreaFilter=null;curPerson=null;curResult=null;renderRegionTabs();renderRoleTabs();render();});
+  $('btnReset').onclick=()=>{curRegion=null;curRole=null;curRoles=[];curAreaFilter=null;curPerson=null;curResult=null;$('q').value='';$('clr').style.display='none';renderRegionTabs();renderRoleTabs();render();};
 }
 function renderRoleTabs(){
-  let h='';
-  DATA.roles.forEach(r=>{h+='<button class="tab'+(curRole===r?' on':'')+'" data-o="'+r+'">'+r+'</button>';});
+  let h=curRegion?'<span class="multi-tip">已选大区，可直接多选角色；再点一次取消</span>':'';
+  DATA.roles.forEach(r=>{const on=curRole===r||curRoles.includes(r);h+='<button class="tab'+(on?' on':'')+'" data-o="'+r+'" aria-pressed="'+(on?'true':'false')+'">'+r+'</button>';});
   $('roleTabs').innerHTML=h;
-  $('roleTabs').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{curRole=(curRole===b.dataset.o?null:b.dataset.o);curPerson=null;curResult=null;renderRoleTabs();render();});
+  $('roleTabs').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
+    const r=b.dataset.o;
+    if(curRegion){
+      if(curRole&&!curRoles.length)curRoles=[curRole];
+      curRoles=curRoles.includes(r)?curRoles.filter(x=>x!==r):curRoles.concat(r);
+      curRole=curRoles.length===1?curRoles[0]:null;
+    }else{
+      curRoles=[];curRole=(curRole===r?null:r);
+    }
+    curPerson=null;curResult=null;renderRoleTabs();render();
+  });
 }
 function notesNow(){return DATA.notes.filter(n=>!curRegion||n.region===curRegion);}
 function renderNotes(){
@@ -317,14 +328,14 @@ function renderNotes(){
   if(!ns.length){$('notes').style.display='none';return;}
   let h='<div class="nt">📌 临时备注 · 重要提醒（'+ns.length+' 条）</div>';
   ns.forEach(n=>{h+='<div class="ni"><span class="tag">'+n.region.replace('大区','')+'・'+n.area+'</span>'+n.text+'</div>';});
-  $('notes').innerHTML=h;$('notes').style.display=(!curRole&&!curPerson&&!curResult)?'block':'none';
+  $('notes').innerHTML=h;$('notes').style.display=(!curRole&&!curRoles.length&&!curPerson&&!curResult)?'block':'none';
 }
 function rowsFiltered(){
   return DATA.rows.filter(r=>(!curRegion||r.region===curRegion)&&(!curAreaFilter||curAreaFilter.includes(r.area)));
 }
 // 搜索/点选出结果后自动滚到结果位置，不用再手动下拉
 function scrollToResult(){
-  const el=(curPerson||curResult)?$('pcard'):((curRole||curAreaFilter||curRegion)?$('cap'):null);
+  const el=(curPerson||curResult)?$('pcard'):((curRole||curRoles.length||curAreaFilter||curRegion)?$('cap'):null);
   if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),60);
 }
 function render(){
@@ -334,7 +345,18 @@ function render(){
   if(curResult){renderResult();scrollToResult();return;}
   $('tscroll').style.display='';
   const rows=rowsFiltered();
-  if(curRole==='AI群内管家账号'){
+  if(curRoles.length>1&&curRegion){
+    $('cap').textContent=curRegion+' · '+rows.length+' 个片区 × '+curRoles.length+' 类角色（已多选；单击人名/账号可复制）';
+    $('tbl').className='';
+    let h='<thead><tr><th class="wa sl0 slE">地区</th>'+curRoles.map(r=>'<th>'+r+'</th>').join('')+'</tr></thead><tbody>';
+    notesNow().forEach(n=>{h+='<tr class="nrow"><td class="wa sl0 slE">📝 备注</td><td colspan="'+curRoles.length+'">'+esc(n.text)+'</td></tr>';});
+    rows.forEach(r=>{
+      h+='<tr><td class="wa sl0 slE"><b>'+fmtArea(r.area)+'</b></td>';
+      curRoles.forEach(ro=>{h+='<td>'+clip(r.roles[ro],'clipw',1)+'</td>';});
+      h+='</tr>';
+    });
+    $('tbl').innerHTML=h+'</tbody>';
+  }else if(curRole==='AI群内管家账号'){
     const regs=curRegion?[curRegion]:DATA.region_order;
     const pairs=regs.map(rg=>[rg,[...new Set(DATA.rows.filter(r=>r.region===rg).map(r=>r.roles[curRole]).filter(Boolean))]]).filter(p=>p[1].length);
     $('cap').textContent=curRole+' · '+pairs.length+' 个大区（每大区一个AI群管家账号）· 单击账号可复制';
@@ -433,7 +455,7 @@ function onSearch(){
 function commitSearch(){
   const q=$('q').value.trim();
   $('clr').style.display=q?'block':'none';
-  curPerson=null;curAreaFilter=null;curResult=null;
+  curPerson=null;curAreaFilter=null;curResult=null;curRoles=[];
   if(!q){hideSugs();window.scrollTo(0,0);renderRegionTabs();render();return;}
   hideSugs();
   // 1) 人名 / 管家账号匹配
