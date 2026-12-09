@@ -88,7 +88,7 @@ td.rg.sl0{background:#fafbfd}
 .pcard .row .vl{font-weight:800}
 .foot{color:#9aa4b2;font-size:12px;margin-top:26px;line-height:1.9}
 .toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%);background:#333;color:#fff;border-radius:8px;padding:10px 20px;font-size:14px;display:none;z-index:99;max-width:80vw}
-.mtabs{display:flex;gap:10px;margin-top:18px;border-bottom:2px solid #dfe5ee;padding-bottom:0}
+.mtabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;border-bottom:2px solid #dfe5ee;padding-bottom:0}
 .mtab{background:none;border:none;font-size:16px;font-weight:700;color:#7a8494;padding:10px 22px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;font-family:inherit}
 .mtab:hover{color:#2b6de8}
 .mtab.on{color:#2b6de8;border-bottom-color:#2b6de8}
@@ -118,6 +118,37 @@ td.rg.sl0{background:#fafbfd}
 .result .rn .unit{font-size:15px;color:#b5563c;font-weight:700;margin-left:6px}
 .result .rp{font-size:13px;color:#666;margin-top:8px;line-height:1.7}
 .err{color:#c0392b;font-size:13px;margin-top:10px;display:none;font-weight:700}
+/* ---- 主体归属查询页签（样式限定在 #paneC，避免影响其他页签） ---- */
+#paneC .container{max-width:1120px;margin:0 auto}
+#paneC .header{background:#1f5fbf;color:#fff;padding:24px 28px;border-radius:12px 12px 0 0}
+#paneC .header h1{font-size:22px;font-weight:700;margin-bottom:4px}
+#paneC .header p{font-size:13px;opacity:.88}
+#paneC .search-bar{background:#fff;padding:16px 28px;border-bottom:1px solid #e8e8e8;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#paneC .search-bar input[type="text"]{flex:1;min-width:180px;padding:10px 14px;border:1px solid #d9d9d9;border-radius:8px;font-size:15px;outline:none;transition:border-color .2s;font-family:inherit}
+#paneC .search-bar input[type="text"]:focus{border-color:#2b6de8;box-shadow:0 0 0 2px rgba(43,109,232,.14)}
+#paneC .search-bar select{padding:10px 14px;border:1px solid #d9d9d9;border-radius:8px;font-size:14px;outline:none;background:#fff;cursor:pointer;min-width:110px;font-family:inherit}
+#paneC .search-bar select:focus{border-color:#2b6de8}
+#paneC .stats{background:#fff;padding:10px 28px;border-bottom:1px solid #e8e8e8;font-size:13px;color:#666;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#paneC .stats .num{font-weight:800;color:#2b6de8}
+#paneC .table-wrap{background:#fff;border-radius:0 0 12px 12px;overflow-x:auto}
+#paneC table{width:100%;border-collapse:collapse;font-size:14px}
+#paneC thead{background:#f7f8fa;position:sticky;top:0;z-index:1}
+#paneC th{padding:11px 14px;text-align:left;font-weight:700;color:#555;border-bottom:2px solid #e8e8e8;white-space:nowrap;cursor:pointer;user-select:none;transition:background .15s;position:sticky;top:0}
+#paneC th:hover,#paneC th:focus-visible{background:#eef2f7;outline:2px solid #2b6de8;outline-offset:-2px}
+#paneC th .sort-icon{margin-left:4px;opacity:.35;font-size:11px}
+#paneC th.sorted .sort-icon{opacity:1;color:#2b6de8}
+#paneC td{padding:9px 14px;border-bottom:1px solid #f0f0f0;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#paneC tr:hover td{background:#fafbfc}
+#paneC .badge{display:inline-block;padding:2px 9px;border-radius:11px;font-size:12px;font-weight:500}
+#paneC .badge-blue{background:#e8f0fe;color:#1a73e8}
+#paneC .badge-green{background:#e6f7e6;color:#1e8e3e}
+#paneC .badge-orange{background:#fff3e0;color:#b55b00}
+#paneC .badge-purple{background:#f3e8ff;color:#6d28d9}
+#paneC .badge-gray{background:#f0f0f0;color:#777}
+#paneC .no-data{text-align:center;padding:56px 20px;color:#999;font-size:15px}
+#paneC .no-data .icon{font-size:36px;margin-bottom:10px;opacity:.45}
+#paneC .highlight{background:#fff2a8;padding:0 2px;border-radius:2px}
+@media (max-width:640px){#paneC .header{padding:16px}#paneC .header h1{font-size:18px}#paneC .search-bar{padding:12px 14px}#paneC th,#paneC td{padding:8px;font-size:12px}}
 @media (max-width:768px){th.sl0,th.sl1,td.sl0,td.sl1{position:static;left:auto}.slE{box-shadow:none}.searchbox .kbd{display:none}.fld input{width:130px}.calcbtn{width:100%}}
 </style>
 </head>
@@ -127,6 +158,7 @@ td.rg.sl0{background:#fafbfd}
 <div class="sub" id="sub"></div>
 <div class="mtabs">
   <button class="mtab on" id="tabA" onclick="showTab('A')">地区对接人速查</button>
+  <button class="mtab" id="tabC" onclick="showTab('C')">主体归属查询</button>
   <button class="mtab" id="tabB" onclick="showTab('B')">溢价退差计算</button>
 </div>
 <div id="paneA">
@@ -181,6 +213,39 @@ td.rg.sl0{background:#fafbfd}
       </div>
     </div>
   </div>
+</div>
+<div id="paneC" style="display:none">
+<div class="container">
+  <div class="header">
+    <h1>📋 各地区主体归属</h1>
+    <p>共 <span id="ztTotalCount">0</span> 条记录 · 支持搜索、筛选与排序</p>
+  </div>
+  <div class="search-bar">
+    <input type="text" id="ztSearchInput" placeholder="搜索公司名称、地区或大区…">
+    <select id="ztRegionFilter"><option value="">全部地区</option></select>
+    <select id="ztZoneFilter"><option value="">全部大区</option></select>
+  </div>
+  <div class="stats">
+    <span>显示 <span class="num" id="ztShowCount">0</span> 条结果</span>
+    <span id="ztFilterInfo"></span>
+  </div>
+  <div class="table-wrap">
+    <table id="ztDataTable">
+      <thead>
+        <tr>
+          <th data-col="0">公司名称 <span class="sort-icon">▲▼</span></th>
+          <th data-col="1">地区 <span class="sort-icon">▲▼</span></th>
+          <th data-col="2">大区 <span class="sort-icon">▲▼</span></th>
+        </tr>
+      </thead>
+      <tbody id="ztTableBody"></tbody>
+    </table>
+    <div class="no-data" id="ztNoData" style="display:none;">
+      <div class="icon">🔍</div>
+      <div>未找到匹配的记录</div>
+    </div>
+  </div>
+</div>
 </div>
 <div class="foot">数据来源：企微智能表格 [地区对接人名单]（静态快照，同步时间见顶部）· 名单更新后由维护者在 Kimi 说「更新对接人」重新生成并发布<br>[找责任督导] / [责任督导] / [督导] 表示该片区未指定专人 · 单击任意人名/账号即可复制，粘贴到企微搜索找人</div>
 </div>
@@ -487,8 +552,10 @@ function commitSearch(){
 function showTab(t){
   $('paneA').style.display = t==='A'?'block':'none';
   $('paneB').style.display = t==='B'?'block':'none';
+  $('paneC').style.display = t==='C'?'block':'none';
   $('tabA').classList.toggle('on', t==='A');
   $('tabB').classList.toggle('on', t==='B');
+  $('tabC').classList.toggle('on', t==='C');
   window.scrollTo(0,0);
 }
 function calcRefund(){
@@ -506,6 +573,164 @@ function calcRefund(){
 }
 $('amt').addEventListener('keydown', e=>{ if(e.key==='Enter') calcRefund(); });
 $('rate').addEventListener('keydown', e=>{ if(e.key==='Enter') calcRefund(); });
+var ZT_DATA = [
+{"公司名称":"衡阳市丰宜科技有限公司","地区":"衡阳区","大区":"华中大区"},
+{"公司名称":"衡阳市丰宜科技有限公司深圳分公司","地区":"深圳区","大区":"深中大区"},
+{"公司名称":"衡阳市丰宜科技有限公司长沙分公司","地区":"湖南区","大区":"华中大区"},
+{"公司名称":"衡阳市丰宜科技有限公司广州分公司","地区":"广州区","大区":"广佛大区"},
+{"公司名称":"衡阳市丰宜科技有限公司武汉分公司","地区":"湖北区","大区":"华中大区"},
+{"公司名称":"衡阳市丰宜科技有限公司南昌分公司","地区":"江西区","大区":"东南大区"},
+{"公司名称":"衡阳市丰宜科技有限公司泉州分公司","地区":"泉州区","大区":"东南大区"},
+{"公司名称":"衡阳市丰宜科技有限公司昆明分公司","地区":"昆明区","大区":"华西大区"},
+{"公司名称":"衡阳市丰宜科技有限公司郑州分公司","地区":"河南区","大区":"华中大区"},
+{"公司名称":"衡阳市丰宜科技有限公司成都分公司","地区":"四川区","大区":"成都区"},
+{"公司名称":"衡阳市丰宜科技有限公司莆田分公司","地区":"莆田区","大区":"东南大区"},
+{"公司名称":"衡阳市丰宜科技有限公司宜昌分公司","地区":"宜昌区","大区":"华中大区"},
+{"公司名称":"衡阳市丰宜科技有限公司株洲分公司","地区":"株洲区","大区":"华中大区"},
+{"公司名称":"衡阳市丰宜科技有限公司南宁分公司","地区":"南宁区","大区":"华西大区"},
+{"公司名称":"衡阳市丰宜科技有限公司东莞分公司","地区":"东莞区","大区":"深中大区"},
+{"公司名称":"衡阳市丰宜科技有限公司江门分公司","地区":"江门区","大区":"广佛大区"},
+{"公司名称":"衡阳市丰宜科技有限公司肇庆分公司","地区":"肇庆区","大区":"广佛大区"},
+{"公司名称":"衡阳市丰宜科技有限公司贵阳分公司","地区":"贵阳区","大区":"华西大区"},
+{"公司名称":"衡阳市丰宜科技有限公司绵阳分公司","地区":"绵阳区","大区":"成都区"},
+{"公司名称":"衡阳市丰宜科技有限公司襄阳分公司","地区":"襄阳区","大区":"华中大区"},
+{"公司名称":"衡阳市丰宜科技有限公司太原分公司","地区":"太原区","大区":"华中大区"},
+{"公司名称":"衡阳市丰宜科技有限公司佛山分公司","地区":"佛山区","大区":"广佛大区"},
+{"公司名称":"衡阳市丰宜科技有限公司汕头分公司","地区":"汕头区","大区":"深中大区"},
+{"公司名称":"衡阳市丰宜科技有限公司中山分公司","地区":"中山区","大区":"深中大区"},
+{"公司名称":"衡阳市丰宜科技有限公司珠海分公司","地区":"珠海区","大区":"深中大区"},
+{"公司名称":"衡阳市丰宜科技有限公司西安分公司","地区":"陕西区","大区":"华中大区"},
+{"公司名称":"衡阳市丰宜科技有限公司厦门分公司","地区":"厦门区","大区":"东南大区"},
+{"公司名称":"衡阳市丰宜科技有限公司漳州分公司","地区":"漳州区","大区":"东南大区"},
+{"公司名称":"衡阳市丰宜科技有限公司鄂州分公司","地区":"鄂州区","大区":"华中大区"},
+{"公司名称":"衡阳市丰宜科技有限公司福州分公司","地区":"福州区","大区":"东南大区"},
+{"公司名称":"衡阳市丰宜科技有限公司重庆分公司","地区":"重庆区","大区":"华西大区"},
+{"公司名称":"衡阳市丰宜科技有限公司惠州分公司","地区":"惠州区","大区":"深中大区"},
+{"公司名称":"衡阳市丰宜科技有限公司清远分公司","地区":"清远区","大区":"广佛大区"},
+{"公司名称":"衡阳市丰宜科技有限公司揭阳分公司","地区":"揭阳区","大区":"深中大区"},
+{"公司名称":"芜湖市丰宜科技有限公司上海分公司","地区":"上海区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司哈尔滨分公司","地区":"黑龙江区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司杭州分公司","地区":"浙北区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司合肥分公司","地区":"安徽区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司","地区":"芜湖区","大区":""},
+{"公司名称":"衡阳市丰宜科技有限公司咸阳分公司","地区":"咸阳区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司温州分公司","地区":"温州区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司南京分公司","地区":"南京区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司泰州分公司","地区":"泰州区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司长春分公司","地区":"吉林区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司吉林分公司","地区":"江城区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司抚顺分公司","地区":"抚顺区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司湖州分公司","地区":"湖州区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司大连分公司","地区":"大连区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司天津分公司","地区":"天津区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司盐城分公司","地区":"盐城区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司常州分公司","地区":"常州区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司绍兴分公司","地区":"绍兴区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司台州分公司","地区":"台州区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司嘉兴分公司","地区":"嘉兴区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司沈阳分公司","地区":"沈阳区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司廊坊分公司","地区":"廊坊区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司济南分公司","地区":"济南区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司石家庄分公司","地区":"河北区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司衢州分公司","地区":"衢州区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司金华分公司","地区":"金华区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司潍坊分公司","地区":"潍坊区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司镇江分公司","地区":"镇江区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司扬州分公司","地区":"扬州区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司南通分公司","地区":"南通区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司烟台分公司","地区":"烟台区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司宁波分公司","地区":"宁波区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司唐山分公司","地区":"唐山区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司无锡分公司","地区":"无锡区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司徐州分公司","地区":"徐州区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司青岛分公司","地区":"鲁东区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司苏州分公司","地区":"苏州区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司北京分公司","地区":"北京区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司沈阳分公司","地区":"沈阳区","大区":""},
+{"公司名称":"厦门市丰宜足食科技有限公司","地区":"厦门区","大区":""},
+{"公司名称":"厦门市丰宜足食科技有限公司福州分公司","地区":"福州区","大区":""},
+{"公司名称":"厦门市丰宜足食科技有限公司泉州分公司","地区":"泉州区","大区":""},
+{"公司名称":"厦门市丰宜足食科技有限公司漳州分公司","地区":"漳州区","大区":""},
+{"公司名称":"厦门市丰宜足食科技有限公司莆田分公司","地区":"莆田区","大区":""},
+{"公司名称":"衡阳市丰宜科技有限公司晋中分公司","地区":"晋中区","大区":""},
+{"公司名称":"衡阳市丰宜科技有限公司洛阳分公司","地区":"洛阳区","大区":""},
+{"公司名称":"衡阳市丰宜科技有限公司许昌分公司","地区":"许昌区","大区":""},
+{"公司名称":"衡阳市丰宜科技有限公司赣州分公司","地区":"赣州区","大区":""},
+{"公司名称":"衡阳市丰宜科技有限公司湘潭分公司","地区":"湘潭区","大区":""},
+{"公司名称":"衡阳市丰宜科技有限公司潮州分公司","地区":"潮州区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司济宁分公司","地区":"济宁区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司临沂分公司","地区":"临沂区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司淄博分公司","地区":"淄博区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司淮安分公司","地区":"淮安区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司连云港分公司","地区":"连云港区","大区":""},
+{"公司名称":"芜湖市丰直科技有限公司宿迁分公司","地区":"宿迁区","大区":""},
+{"公司名称":"芜湖市丰宜科技有限公司三河分公司","地区":"三河区","大区":""}
+];
+
+var ZT_REGION_COLORS = {
+  '深圳区':'blue','衡阳区':'green','湖南区':'orange','广州区':'purple','湖北区':'blue',
+  '江西区':'green','泉州区':'orange','昆明区':'purple','河南区':'blue','四川区':'green',
+  '莆田区':'orange','宜昌区':'purple','株洲区':'blue','南宁区':'green','东莞区':'orange',
+  '江门区':'purple','肇庆区':'blue','贵阳区':'green','绵阳区':'orange','襄阳区':'blue',
+  '太原区':'green','佛山区':'orange','汕头区':'purple','中山区':'blue','珠海区':'green',
+  '陕西区':'orange','厦门区':'blue','漳州区':'green','鄂州区':'orange','福州区':'purple',
+  '重庆区':'blue','惠州区':'green','清远区':'orange','揭阳区':'purple','上海区':'blue',
+  '黑龙江区':'green','浙北区':'orange','安徽区':'purple','芜湖区':'blue','咸阳区':'green',
+  '温州区':'orange','南京区':'blue','泰州区':'green','吉林区':'orange','江城区':'purple',
+  '抚顺区':'blue','湖州区':'green','大连区':'orange','天津区':'blue','盐城区':'green',
+  '常州区':'orange','绍兴区':'blue','台州区':'green','嘉兴区':'orange','沈阳区':'blue',
+  '廊坊区':'green','济南区':'orange','河北区':'blue','衢州区':'green','金华区':'orange',
+  '潍坊区':'blue','镇江区':'green','扬州区':'orange','南通区':'blue','烟台区':'green',
+  '宁波区':'orange','唐山区':'blue','无锡区':'green','徐州区':'orange','鲁东区':'blue',
+  '苏州区':'green','北京区':'orange','晋中区':'purple','洛阳区':'blue','许昌区':'green',
+  '赣州区':'orange','湘潭区':'blue','潮州区':'green','济宁区':'orange','临沂区':'blue',
+  '淄博区':'green','淮安区':'orange','连云港区':'blue','宿迁区':'green','三河区':'purple'
+};
+
+function ztBadgeClass(c) { var m={blue:'badge-blue',green:'badge-green',orange:'badge-orange',purple:'badge-purple',gray:'badge-gray'}; return m[c]||'badge-gray'; }
+function ztEsc(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function ztHl(text,kw){if(!kw)return ztEsc(text);var e=ztEsc(text),r=new RegExp('('+kw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return e.replace(r,'<span class="highlight">$1</span>')}
+
+var ztSort={col:-1,asc:true};
+function ztRender(data){
+  var tb=document.getElementById('ztTableBody'),nd=document.getElementById('ztNoData'),sc=document.getElementById('ztShowCount');
+  if(!data.length){tb.innerHTML='';nd.style.display='block';sc.textContent='0';return;}
+  nd.style.display='none';sc.textContent=data.length;
+  var kw=document.getElementById('ztSearchInput').value;
+  tb.innerHTML=data.map(function(r){
+    var rc=ZT_REGION_COLORS[r.地区]||'gray',zt=r.大区?ztEsc(r.大区):'<span style="color:#bbb;">—</span>';
+    return '<tr><td title="'+ztEsc(r.公司名称)+'">'+ztHl(r.公司名称,kw)+'</td><td><span class="badge '+ztBadgeClass(rc)+'">'+ztHl(r.地区,kw)+'</span></td><td>'+zt+'</td></tr>';
+  }).join('');
+}
+function ztFiltered(){
+  var kw=document.getElementById('ztSearchInput').value.trim().toLowerCase(),rf=document.getElementById('ztRegionFilter').value,zf=document.getElementById('ztZoneFilter').value;
+  return ZT_DATA.filter(function(r){
+    return (!kw||r.公司名称.toLowerCase().indexOf(kw)!==-1||r.地区.toLowerCase().indexOf(kw)!==-1||(r.大区&&r.大区.toLowerCase().indexOf(kw)!==-1))&&(!rf||r.地区===rf)&&(!zf||r.大区===zf);
+  });
+}
+function ztSorted(d){if(ztSort.col===-1)return d;var k=['公司名称','地区','大区'][ztSort.col];return d.slice().sort(function(a,b){var va=a[k]||'',vb=b[k]||'';return ztSort.asc?va.localeCompare(vb,'zh'):vb.localeCompare(va,'zh');});}
+function ztRefresh(){var d=ztSorted(ztFiltered());ztRender(d);var kw=document.getElementById('ztSearchInput').value.trim(),rf=document.getElementById('ztRegionFilter').value,zf=document.getElementById('ztZoneFilter').value,p=[];if(kw)p.push('关键词: '+kw);if(rf)p.push('地区: '+rf);if(zf)p.push('大区: '+zf);document.getElementById('ztFilterInfo').textContent=p.length?'筛选: '+p.join(' · '):'';}
+function ztInitFilters(){
+  var rs=[...new Set(ZT_DATA.map(function(r){return r.地区}))].sort(),zs=[...new Set(ZT_DATA.map(function(r){return r.大区}).filter(function(v){return v}))].sort();
+  var rf=document.getElementById('ztRegionFilter'),zf=document.getElementById('ztZoneFilter');
+  rf.innerHTML='<option value="">全部地区</option>'+rs.map(function(r){return '<option value="'+r+'">'+r+'</option>'}).join('');
+  zf.innerHTML='<option value="">全部大区</option>'+zs.map(function(z){return '<option value="'+z+'">'+z+'</option>'}).join('');
+}
+document.getElementById('ztSearchInput').addEventListener('input',ztRefresh);
+document.getElementById('ztRegionFilter').addEventListener('change',ztRefresh);
+document.getElementById('ztZoneFilter').addEventListener('change',ztRefresh);
+document.querySelectorAll('#paneC th[data-col]').forEach(function(th){
+  th.addEventListener('click',function(){
+    var col=parseInt(this.getAttribute('data-col'));
+    if(ztSort.col===col)ztSort.asc=!ztSort.asc;else{ztSort.col=col;ztSort.asc=true;}
+    document.querySelectorAll('#paneC th').forEach(function(t){t.classList.remove('sorted');var ic=t.querySelector('.sort-icon');if(ic)ic.textContent='▲▼';});
+    this.classList.add('sorted');this.querySelector('.sort-icon').textContent=ztSort.asc?'▲':'▼';
+    ztRefresh();
+  });
+});
+document.getElementById('ztTotalCount').textContent=ZT_DATA.length;
+ztInitFilters();ztRefresh();
+
 boot();
 </script>
 </body>
