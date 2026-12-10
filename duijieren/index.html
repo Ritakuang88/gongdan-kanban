@@ -696,20 +696,20 @@ function ztRender(data){
   var tb=document.getElementById('ztTableBody'),nd=document.getElementById('ztNoData'),sc=document.getElementById('ztShowCount');
   if(!data.length){tb.innerHTML='';nd.style.display='block';sc.textContent='0';return;}
   nd.style.display='none';sc.textContent=data.length;
-  var kw=document.getElementById('ztSearchInput').value;
+  var kw=document.getElementById('ztSearchInput').value||'';
   tb.innerHTML=data.map(function(r){
     var rc=ZT_REGION_COLORS[r.地区]||'gray',zt=r.大区?ztEsc(r.大区):'<span style="color:#bbb;">—</span>';
     return '<tr><td title="'+ztEsc(r.公司名称)+'">'+ztHl(r.公司名称,kw)+'</td><td><span class="badge '+ztBadgeClass(rc)+'">'+ztHl(r.地区,kw)+'</span></td><td>'+zt+'</td></tr>';
   }).join('');
 }
 function ztFiltered(){
-  var kw=document.getElementById('ztSearchInput').value.trim().toLowerCase(),rf=document.getElementById('ztRegionFilter').value,zf=document.getElementById('ztZoneFilter').value;
+  var kw=(document.getElementById('ztSearchInput').value||'').trim().toLowerCase(),rf=document.getElementById('ztRegionFilter').value||'',zf=document.getElementById('ztZoneFilter').value||'';
   return ZT_DATA.filter(function(r){
     return (!kw||r.公司名称.toLowerCase().indexOf(kw)!==-1||r.地区.toLowerCase().indexOf(kw)!==-1||(r.大区&&r.大区.toLowerCase().indexOf(kw)!==-1))&&(!rf||r.地区===rf)&&(!zf||r.大区===zf);
   });
 }
 function ztSorted(d){if(ztSort.col===-1)return d;var k=['公司名称','地区','大区'][ztSort.col];return d.slice().sort(function(a,b){var va=a[k]||'',vb=b[k]||'';return ztSort.asc?va.localeCompare(vb,'zh'):vb.localeCompare(va,'zh');});}
-function ztRefresh(){var d=ztSorted(ztFiltered());ztRender(d);var kw=document.getElementById('ztSearchInput').value.trim(),rf=document.getElementById('ztRegionFilter').value,zf=document.getElementById('ztZoneFilter').value,p=[];if(kw)p.push('关键词: '+kw);if(rf)p.push('地区: '+rf);if(zf)p.push('大区: '+zf);document.getElementById('ztFilterInfo').textContent=p.length?'筛选: '+p.join(' · '):'';}
+function ztRefresh(){var d=ztSorted(ztFiltered());ztRender(d);var kw=(document.getElementById('ztSearchInput').value||'').trim(),rf=document.getElementById('ztRegionFilter').value||'',zf=document.getElementById('ztZoneFilter').value||'',p=[];if(kw)p.push('关键词: '+kw);if(rf)p.push('地区: '+rf);if(zf)p.push('大区: '+zf);document.getElementById('ztFilterInfo').textContent=p.length?'筛选: '+p.join(' · '):'';}
 function ztInitFilters(){
   var rs=[...new Set(ZT_DATA.map(function(r){return r.地区}))].sort(),zs=[...new Set(ZT_DATA.map(function(r){return r.大区}).filter(function(v){return v}))].sort();
   var rf=document.getElementById('ztRegionFilter'),zf=document.getElementById('ztZoneFilter');
@@ -719,11 +719,11 @@ function ztInitFilters(){
 document.getElementById('ztSearchInput').addEventListener('input',ztRefresh);
 document.getElementById('ztRegionFilter').addEventListener('change',ztRefresh);
 document.getElementById('ztZoneFilter').addEventListener('change',ztRefresh);
-document.querySelectorAll('#paneC th[data-col]').forEach(function(th){
+$('paneC').querySelectorAll('th[data-col]').forEach(function(th){
   th.addEventListener('click',function(){
     var col=parseInt(this.getAttribute('data-col'));
     if(ztSort.col===col)ztSort.asc=!ztSort.asc;else{ztSort.col=col;ztSort.asc=true;}
-    document.querySelectorAll('#paneC th').forEach(function(t){t.classList.remove('sorted');var ic=t.querySelector('.sort-icon');if(ic)ic.textContent='▲▼';});
+    $('paneC').querySelectorAll('th').forEach(function(t){t.classList.remove('sorted');var ic=t.querySelector('.sort-icon');if(ic)ic.textContent='▲▼';});
     this.classList.add('sorted');this.querySelector('.sort-icon').textContent=ztSort.asc?'▲':'▼';
     ztRefresh();
   });
