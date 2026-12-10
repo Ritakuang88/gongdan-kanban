@@ -285,7 +285,7 @@ function fmtCell(v){return v?esc(v).replace(/^[\s　]+|[\s　]+$/g,'').replace(/
 function fmtCellBr(v){return v?esc(v).replace(/^[\s　]+|[\s　]+$/g,'').replace(/\n+/g,'<br>'):'';}
 function tit(v){return v?esc(v).replace(/"/g,'&quot;'):'';}
 function clip(v,cls,br){cls=cls||'clip';const body=br?fmtCellBr(v):fmtCell(v);return v?'<div class="'+cls+' cp" data-v="'+tit(v)+'" title="'+tit(v)+'（单击复制）">'+body+'</div>':'<div class="'+cls+'"><span class="none">—</span></div>';}
-const NARROW={'合同接口人':1,'结算接口人':1,'费用修改':1};
+const NARROW={'合同接口人':1,'结算接口人':1,'费用变更接口人':1};
 const SPEC={'AI群内管家账号':['AI管家','AI群内'],'管家账号（非AI群）':['管家账号','非AI管家']};
 function accountLines(v){return v? v.split(/\n+/).map(s=>s.trim()).filter(Boolean):[];}
 function indexName(v){return v?v.replace(/（[^（）]*）|\([^()]*\)/g,'').replace(/^[、，,\s]+|[、，,\s]+$/g,''):'';}
@@ -457,7 +457,7 @@ function render(){
       h+='<tr>';
       if(mi<marks.length&&marks[mi][0]===i){h+='<td class="rg w1 sl0" rowspan="'+marks[mi][1]+'">'+esc(r.region)+'</td>';mi++;}
       h+='<td class="w2 sl1 slE"><b>'+fmtArea(r.area)+'</b></td>';
-      DATA.roles.forEach(ro=>{const v=r.roles[ro];const nc=ro==='费用修改'?'clip5':(NARROW[ro]?'clip4':'clip');h+='<td>'+clip(v,nc,NARROW[ro]?1:0)+'</td>';});
+      DATA.roles.forEach(ro=>{const v=r.roles[ro];const nc=ro==='费用变更接口人'?'clip5':(NARROW[ro]?'clip4':'clip');h+='<td>'+clip(v,nc,NARROW[ro]?1:0)+'</td>';});
       h+='</tr>';
     });
     $('tbl').innerHTML=h+'</tbody>';
